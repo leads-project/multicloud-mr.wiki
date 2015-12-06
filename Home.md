@@ -88,4 +88,8 @@ The following section  configures the credentials used for connecting password-l
     </ssh>`
 
 After the execution of the Bootstrapper the LEADS multi-cloud MapReduce engine is deployed and it can be stopped by running to every node:
+
       `jps | grep Start | awk {'print $1'} | xargs kill -9`
+
+##Running a MapReduceJob
+This sections provides the necessary information about loading data and running a MapReduce job using the LEADS multi-cloud MapReduce engine.
