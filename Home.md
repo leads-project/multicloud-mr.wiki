@@ -40,52 +40,39 @@ This section presents how to configure the dedicated tool for deploying the LEAD
 The easiest and fastest way to deploy the MapReduce engine is to use the Bootstrapper tool found [here](). Bootstrapper generates the necessary configuration files for each node included in its configuration and using the password-less ssh it deploys the nodes and the RESTful webservice to all the micro-clouds. In order to deploy the LEADS multi-cloud MapReduce engine run
      `java -jar bootstrapper.jar engine_configuration.xml`
 A sample configuration file is presented [here]() and the most important sections explained below.
+The Bootstrapper uses XML files as a base to generate the skeleton for the component's configuration. Examples for these configurations are located [here](). The Bootstrapper reads the directory from the  section below.
+     `<baseDir>/tmp/boot-conf/</baseDir>`
+
+The Bootstrapper after it generates the component's configurations, it uploads them to each individual node. The remote directory where the configuration will be stored is defined as follows
+
+    `<remoteDir>/tmp/</remoteDir>`
+
 Define a working HDFS installation.
 
     ` <hdfs>
-
         <!--valid uri for the hdfs connection-->
-
         <uri>hdfs://uri:8020</uri>
-
         <!--username to be used for the hdfs -->
-
         <user>vagvaz</user>
-
         <!--default prefix used for the hdfs storage of the engine to store the jars -->
-
         <prefix>/user/vagvaz/</prefix>
-
     </hdfs>`
 
 The following section is used to define the various micro-clouds and the nodes used in each micro-cloud. Here we define 3 micro-clouds (hamm5,hamm6,dd1a) with one node each. Mind that we also define the credentials that we are going to use. This will be explained in the next section.
     
     ` <adresses>
-
         <MC name='hamm5' credentials="cloudandheat">
-
             <node name='leads-qe1' privateIp='10.105.0.44'>5.147.254.161</node>
-
         </MC>
-
         <MC name='hamm6' credentials="cloudandheat">
-
             <node name='leads-qe2' privateIp='10.106.0.33'>5.147.254.199</node>
-
         </MC>
-
         <MC name='dresden2' credentials="cloudandheat">
-
             <node name='leads-qe3' privateIp='10.102.0.51'>80.156.73.113</node>
-
         </MC>
-
         <MC name='dd1a' credentials="cloudandheat">
-
             <node name='leads-qe8' privateIp='10.130.0.16'>80.156.222.4</node>
-
         </MC>
-
     </adresses>`
 
 
@@ -99,3 +86,6 @@ The following section  configures the credentials used for connecting password-l
             <rsa>/home/ubuntu/key.rsa</rsa>
         </credentials>
     </ssh>`
+
+After the execution of the Bootstrapper the LEADS multi-cloud MapReduce engine is deployed and it can be stopped by running to every node:
+      `jps | grep Start | awk {'print $1'} | xargs kill -9`
