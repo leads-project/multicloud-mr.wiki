@@ -30,7 +30,7 @@ The steps below must be executed to all the machines that would run the LEADS mu
 
       `*   hard   nofile    65000`
 
-* download multi-cloud MapReduce engine [here]() and extract them into $HOME/.vertx_mods/
+* download multi-cloud MapReduce engine [here](https://drive.google.com/file/d/0B00hgbgwkydVTkxVNW1JNzFTa2c/view?usp=sharing) and extract them into $HOME/.vertx_mods/
     `tar xvzf multicloud-mr.tar.gz $HOME/.vertx_mods/`
 
 Now the LEADS multi-cloud MapReduce engine is ready to be deployed.
@@ -53,9 +53,9 @@ Define a working HDFS installation.
         <!--valid uri for the hdfs connection-->
         <uri>hdfs://uri:8020</uri>
         <!--username to be used for the hdfs -->
-        <user>vagvaz</user>
+        <user>username</user>
         <!--default prefix used for the hdfs storage of the engine to store the jars -->
-        <prefix>/user/vagvaz/</prefix>
+        <prefix>/user/username/</prefix>
     </hdfs>`
 
 The following section is used to define the various micro-clouds and the nodes used in each micro-cloud. Here we define 3 micro-clouds (hamm5,hamm6,dd1a) with one node each. Mind that we also define the credentials that we are going to use. This will be explained in the next section.
@@ -92,4 +92,69 @@ After the execution of the Bootstrapper the LEADS multi-cloud MapReduce engine i
       `jps | grep Start | awk {'print $1'} | xargs kill -9`
 
 ##Running a MapReduceJob
-This sections provides the necessary information about loading data and running a MapReduce job using the LEADS multi-cloud MapReduce engine.
+This sections provides the necessary information about loading data and running a MapReduce job using the LEADS multi-cloud MapReduce engine. There are two tools that will be used in the remaining of this section the LineDataLoader that is used to load text files into a cache and MapReduceJobSubmitter that deploys a MapReduce job. Both tools are packed into one jar found [here]().
+
+###Load Data
+The LineDataLoader tool can be run using the following command:
+
+    `java -cp multicloud-mr-tools.jar data.LineDataLoader directory cache_name ensemble_string`
+
+The tool reads all the files from the input directory and puts the data into the cache_name using to all the micro-clouds defined by the ensemble_string. For example to load the files from a directory named data/ to a cache with the name testCache that runs on the local machine we use the following command:
+
+    `java -cp multicloud-mr-tools.jar data.LineDataLoader data/ testCache '127.0.0.1:11222'`
+
+ensemble_string can be used to load data on more than one micro-clouds. The string contains the list 
+of pairs of IP addresses and ports for all Infinispan nodes participating in the Ensemble. A semicolon 
+‘;’  is  used  as  a  delimiter  between  the  IP  addresses  inside  each  micro-cloud,  and  ‘|’  is  used  as  a delimiter between the micro-clouds. For example, the following ensemble_string contains two micro-clouds, each with two VMs:
+'5.147.254.199:11222;5.147.254.195:11222|80.156.73.113:11222;80.156.73.116:11222'
+
+###Execute MapReduce Job
+The MapReduceJobSubmitter tool takes as input a properties file a full example that deploys the wordcount job is found [here]() and explained below:
+
+     Connection information for submitting the job to a running system
+      webservice-address=http://80.156.222.4
+
+     #Information about loading data before submitting the job
+      load-data=true
+      data-path=/home/vagvaz/tmp2/
+
+      #input cache name
+      input-cache=testCache
+
+      #path for the jar with the job comment this line if you already have uploaded the jar
+      jar-path=multicloud_mr/multicloud-mr-examples/wordcount/target/wordcount-1.0-SNAPSHOT-jar-with-dependencies.jar
+
+      #configuration used for the job
+      configuration-path=/home/vagvaz/Projects/idea/wordcount/wordcount-conf.xml
+
+      #job name
+      job-name=wordcountJob
+
+      #Define the classes that will be instantiated by the engine (mapper,combiner,local-reducer,reducer)
+      mapper=eu.leads.processor.infinispan.operators.mapreduce.WordCountMapper
+      combiner=eu.leads.processor.infinispan.operators.mapreduce.WordCountReducer
+      local-reducer=eu.leads.processor.infinispan.operators.mapreduce.WordCountReducer
+      reducer=eu.leads.processor.infinispan.operators.mapreduce.WordCountReducer
+
+
+      #Define execution parameters
+      #Define if there is a combiner to used for the job
+      use-combine=true
+
+      #define if the reduce-local phase should be run
+      use-reduce-local=true
+
+      #define if the local-reduce or federation reduce is pipelined
+      pipelineLocalReduce=true
+      pipelineReduce=true
+
+      #define the microclouds to be used for the job
+      active-microclouds=dd1a,dd2a,dd2c
+
+      #connection information for ensemble for the micro-clouds defined above
+      dd1a=80.156.222.4:11222
+      dd2a=87.190.238.119:11222
+      dd2c=87.190.239.18:11222`
+
+In order to deploy the job run:
+    `java -cp multicloud-mr-tools.jar eu.leads.processor.web.MapReduceJobSubmitter mapreduce.properties`
