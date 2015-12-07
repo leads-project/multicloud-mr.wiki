@@ -1,7 +1,7 @@
 
 ##Prerequisites
 
-* Java 7 installed and included in the PATH environment variable
+* JDK 7 installed and included in the PATH environment variable
 * maven version >= 3.3.3
 * [LEADS Ensemble](https://github.com/leads-project/Ensemble) installed in the local maven repository 
 
