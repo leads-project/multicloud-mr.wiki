@@ -157,4 +157,5 @@ The MapReduceJobSubmitter tool takes as input a properties file a full example t
       dd2c=87.190.239.18:11222`
 
 In order to deploy the job run:
+
     `java -cp multicloud-mr-tools.jar eu.leads.processor.web.MapReduceJobSubmitter mapreduce.properties`
