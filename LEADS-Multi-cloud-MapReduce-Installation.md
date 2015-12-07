@@ -1,5 +1,3 @@
-#LEADS Multi-cloud MapReduce Installation
-
 ##Prerequisites
 
 * A set of linux machines
