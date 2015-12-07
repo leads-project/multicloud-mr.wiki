@@ -35,10 +35,12 @@ Now the LEADS multi-cloud MapReduce engine is ready to be deployed.
 
 ##Deploy the LEADS multi-cloud MapReduce engine
 This section presents how to configure the dedicated tool for deploying the LEADS multi-cloud MapReduce engine to several machines.
-The easiest and fastest way to deploy the MapReduce engine is to use the Bootstrapper tool found [here](). Bootstrapper generates the necessary configuration files for each node included in its configuration and using the password-less ssh it deploys the nodes and the RESTful webservice to all the micro-clouds. In order to deploy the LEADS multi-cloud MapReduce engine run
-     `java -jar bootstrapper.jar engine_configuration.xml`
-A sample configuration file is presented [here]() and the most important sections explained below.
-The Bootstrapper uses XML files as a base to generate the skeleton for the component's configuration. Examples for these configurations are located [here](). The Bootstrapper reads the directory from the  section below.
+The easiest and fastest way to deploy the MapReduce engine is to use the Bootstrapper tool found [here](https://drive.google.com/file/d/0B00hgbgwkydVa2E4eTR2TjB3ZTQ/view?usp=sharing). 
+Bootstrapper generates the necessary configuration files for each node defined in the input configuration file and using the password-less ssh it deploys the nodes and the RESTful webservice to all the micro-clouds. In order to deploy the LEADS multi-cloud MapReduce engine run
+     
+    `java -jar bootstrapper.jar engine_configuration.xml`
+A sample configuration file is presented [here](https://github.com/leads-project/multicloud-mr/blob/master/leads-aux-tools/bootstrapper/default-conf/boot-configuration_new.xml) and the most important sections explained below.
+The Bootstrapper uses XML files as a base to generate the skeleton for the component's configuration. Examples for these configurations are located [here](https://github.com/leads-project/multicloud-mr/tree/master/leads-aux-tools/bootstrapper/default-conf). The Bootstrapper reads the directory from the  section below.
      `<baseDir>/tmp/boot-conf/</baseDir>`
 
 The Bootstrapper after it generates the component's configurations, it uploads them to each individual node. The remote directory where the configuration will be stored is defined as follows
@@ -90,7 +92,7 @@ After the execution of the Bootstrapper the LEADS multi-cloud MapReduce engine i
       `jps | grep Start | awk {'print $1'} | xargs kill -9`
 
 ##Running a MapReduceJob
-This sections provides the necessary information about loading data and running a MapReduce job using the LEADS multi-cloud MapReduce engine. There are two tools that will be used in the remaining of this section the LineDataLoader that is used to load text files into a cache and MapReduceJobSubmitter that deploys a MapReduce job. Both tools are packed into one jar found [here]().
+This sections provides the necessary information about loading data and running a MapReduce job using the LEADS multi-cloud MapReduce engine. There are two tools that will be used in the remaining of this section the LineDataLoader that is used to load text files into a cache and MapReduceJobSubmitter that deploys a MapReduce job. Both tools are packed into one jar found [here](https://drive.google.com/file/d/0B00hgbgwkydVSG9rM2kydkNjdjA/view?usp=sharing).
 
 ###Load Data
 The LineDataLoader tool can be run using the following command:
@@ -107,7 +109,7 @@ of pairs of IP addresses and ports for all Infinispan nodes participating in the
 '5.147.254.199:11222;5.147.254.195:11222|80.156.73.113:11222;80.156.73.116:11222'
 
 ###Execute MapReduce Job
-The MapReduceJobSubmitter tool takes as input a properties file a full example that deploys the wordcount job is found [here]() and explained below:
+The MapReduceJobSubmitter tool takes as input a properties file a full example that deploys the wordcount job is found [here](https://github.com/leads-project/multicloud-mr/tree/master/multicloud-mr-examples) and explained below:
 
      Connection information for submitting the job to a running system
       webservice-address=http://80.156.222.4
