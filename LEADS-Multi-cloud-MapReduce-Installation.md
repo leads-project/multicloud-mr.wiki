@@ -31,6 +31,10 @@ The steps below must be executed to all the machines that would run the LEADS mu
 * download multi-cloud MapReduce engine [here](https://drive.google.com/file/d/0B00hgbgwkydVTkxVNW1JNzFTa2c/view?usp=sharing) and extract them into $HOME/.vertx_mods/
     `tar xvzf multicloud-mr.tar.gz $HOME/.vertx_mods/`
 
+* For every node  the public_ip.properties file must be created that contains the public ip of the node and placed under the $HOME/.vertx_mods/conf directory. An example is available [here](https://github.com/leads-project/multicloud-mr/tree/master/sample-conf)
+
+* Finally, under the same directory ($HOME/.vertx_mods/conf/) a processor.properties file must be present. This file defines certain engine configuration aspects like the combine buffer size, engine parallelism etc). A detailed example with explanation and some default values can be found [here](https://github.com/leads-project/multicloud-mr/tree/master/sample-conf)
+
 Now the LEADS multi-cloud MapReduce engine is ready to be deployed.
 
 ##Deploy the LEADS multi-cloud MapReduce engine
