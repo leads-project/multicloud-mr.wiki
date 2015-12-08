@@ -1,4 +1,4 @@
-
+If you need to compile the multi-cloud MapReduce engine, please follow the instructions below for compiling the multi-cloud MapReduce engine. Notice that you can also use the pre-compiled binaries, found [here](https://github.com/leads-project/multicloud-mr/wiki/LEADS-Multi-cloud-MapReduce-Installation)
 ##Prerequisites
 
 * JDK 7 installed and included in the PATH environment variable
@@ -32,6 +32,6 @@ After the execution in the target sub-folder  there will be a jar named bootstra
 
 After the execution in the target sub-folder  there will be a jar named webservice-client-library-1.0-SNAPSHOT-jar-with-dependencies.jar
 
-To Deploy and use the LEADS multi-cloud MapReduce engine you can use the instructions [here](https://github.com/leads-project/multicloud-mr/wiki), but instead of downloading the pre-compiled binaries and tools you can use the files you have just created.
+To Deploy and use the LEADS multi-cloud MapReduce engine you can use the instructions [here](https://github.com/leads-project/multicloud-mr/wiki/LEADS-Multi-cloud-MapReduce-Installation), but instead of downloading the pre-compiled binaries and tools you can use the files you have just created.
 
     
