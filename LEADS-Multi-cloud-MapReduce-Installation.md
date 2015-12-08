@@ -19,7 +19,7 @@ The steps below must be executed qt all the machines that will run the LEADS mul
 
 * Add vertx script to your environment variable PATH
 
-    `echo "export PATH=$PATH:vertx_home/bin/vertx:" >> $HOME/.bashrc`
+    `echo "export PATH=$PATH:vertx_home/bin/" >> $HOME/.bashrc`
 * Define where vert.x stores its modules.
 
      echo "export VERTX_MODS=$HOME/.vertx_mods" >> $HOME/.bashrc
