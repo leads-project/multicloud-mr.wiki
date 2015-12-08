@@ -24,7 +24,7 @@ The steps below must be executed to all the machines that would run the LEADS mu
     `echo "export PATH=$PATH:vertx_home/bin/vertx:" >> $HOME/.bashrc`
 * define where vert.x stores its modules.
 
-   ` echo "export VERTX_MODS=$HOME/.vertx_mods >> $HOME/.bashrc" `
+     echo "export VERTX_MODS=$HOME/.vertx_mods" >> $HOME/.bashrc
 * Add the!following lines in /etc/security/limits.conf (requires sudo)
 
       `*   soft   nofile    65000`
