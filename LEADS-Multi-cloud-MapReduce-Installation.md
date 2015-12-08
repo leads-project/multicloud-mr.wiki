@@ -38,7 +38,7 @@ The steps below must be executed to all the machines that would run the LEADS mu
 
 * Finally, under the same directory ($HOME/.vertx_mods/conf/) a processor.properties file must be present. This file defines certain engine configuration aspects like the combine buffer size, engine parallelism etc). A detailed example with explanation and some default values can be found [here](https://github.com/leads-project/multicloud-mr/tree/master/sample-conf)
 
-Now the LEADS multi-cloud MapReduce engine is ready to be deployed.
+Now the LEADS multi-cloud MapReduce engine is ready to be deployed. Before continuing to the deploy the MapReduce engine restart the machines.
 
 ##Deploy the LEADS multi-cloud MapReduce engine
 This section presents how to configure the dedicated tool for deploying the LEADS multi-cloud MapReduce engine to several machines.
