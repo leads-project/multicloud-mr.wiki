@@ -15,7 +15,9 @@ The steps below must be executed to all the machines that would run the LEADS mu
 
 * extract vert.x tool-kit into a directory
 
-    `tar xvzf vert.x-2.1.5.tar.gz vertx_home`
+    `tar xvzf vert.x-2.1.5.tar.gz
+     mv vert.x-2.1.5 vertx_home`
+
 * add vertx script to your environment variable PATH
 
     `echo "export PATH=$PATH:vertx_home/bin/vertx:" >> $HOME/.bashrc`
