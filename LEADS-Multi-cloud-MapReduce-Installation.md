@@ -157,10 +157,10 @@ The MapReduceJobSubmitter tool takes as input a properties file. A full example 
       #define the microclouds to be used for the job
       active-microclouds=dd1a,hamm5,hamm6
 
-      #connection information for ensemble for the micro-clouds defined above
-      dd1a=80.156.222.4:11222
-      hamm5=5.147.254.161:11222
-      hamm6=5.147.254.199:11222`
+      #connection information for one point for each the micro-cloud defined above
+      dd1a=80.156.222.4
+      hamm5=5.147.254.161
+      hamm6=5.147.254.199
 
 In order to deploy the job, run:
 
