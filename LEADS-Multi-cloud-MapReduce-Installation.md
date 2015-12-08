@@ -29,8 +29,8 @@ The steps below must be executed qt all the machines that will run the LEADS mul
 
       `*   hard   nofile    65000`
 
-* Download multi-cloud MapReduce engine [here](https://drive.google.com/file/d/0B00hgbgwkydVTkxVNW1JNzFTa2c/view?usp=sharing) and extract them into $HOME/.vertx_mods/
-    `tar xvzf multicloud-mr.tar.gz $HOME/.vertx_mods/`
+* Download multi-cloud MapReduce engine [here](https://drive.google.com/file/d/0B00hgbgwkydVTkxVNW1JNzFTa2c/view?usp=sharing), extract and place them into $HOME/.vertx_mods/
+    `tar xvzf multicloud-mr.tar.gz`
 
 * For every node,  the public_ip.properties file must be created that contains the public ip of the node. The file must be placed under the $HOME/.vertx_mods/conf. An example is available [here](https://github.com/leads-project/multicloud-mr/tree/master/sample-conf)
 
