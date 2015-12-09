@@ -25,12 +25,16 @@ If you need to compile the multi-cloud MapReduce engine, please follow the instr
 
 After the execution in the target sub-folder  there will be a jar named bootstrapper-1.0-SNAPSHOT-jar-with-dependencies.jar
 
-* Create fat-jar for the MapReduce tools (LineDataLoader,MapReduceJobSubmitter)
+* Create a fat-jar for the MapReduce tools (LineDataLoader,MapReduceJobSubmitter)
     
     `cd webservice-client-library/
      mvn package assembly:single -DskipTests`
 
 After the execution in the target sub-folder  there will be a jar named webservice-client-library-1.0-SNAPSHOT-jar-with-dependencies.jar
+
+* Create a fat-jar for the wordcount example
+     cd multicloud-mr-examples/wordcount
+     mvn package assembly:single -DskipTests
 
 To Deploy and use the LEADS multi-cloud MapReduce engine you can use the instructions [here](https://github.com/leads-project/multicloud-mr/wiki/LEADS-Multi-cloud-MapReduce-Installation), but instead of downloading the pre-compiled binaries and tools you can use the files you have just created.
 
