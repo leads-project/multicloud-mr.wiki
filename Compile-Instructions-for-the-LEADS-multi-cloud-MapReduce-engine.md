@@ -33,6 +33,7 @@ After the execution in the target sub-folder  there will be a jar named bootstra
 After the execution in the target sub-folder  there will be a jar named webservice-client-library-1.0-SNAPSHOT-jar-with-dependencies.jar
 
 * Create a fat-jar for the wordcount example
+
      `cd multicloud-mr-examples/wordcount
      mvn package assembly:single -DskipTests`
 
