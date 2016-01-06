@@ -16,7 +16,7 @@ If you need to compile the multi-cloud MapReduce engine, please follow the instr
     `mvn clean compile package install -DskipTests`
 
 * Put the binaries into a directory. In the following example we copy all the modules to the .vertx_mods folder of our home directory.
-   `./copy_modules $HOME/.vertx_mods`
+   `./copy_modules.sh $HOME/.vertx_mods`
 
 * Create a fat-jar for the Bootstrapper tool
     
