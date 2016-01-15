@@ -3,7 +3,7 @@ If you need to compile the multi-cloud MapReduce engine, please follow the instr
 
 * JDK 7 installed and included in the PATH environment variable
 * maven version >= 3.3.3
-* [LEADS Ensemble](https://github.com/otrack/Leads-infinispan.git) installed in the local maven repository 
+* [LEADS Infinispan](https://github.com/leads-project/Leads-infinispan) installed in the local maven repository 
 
 
 ##Build Instructions
