@@ -9,7 +9,7 @@ This guide provides the necessary information in order to install and use the LE
 * Password-less ssh is required to deploy the multi-cloud MapReduce engine.Instructions for setting up password-less ssh for a linux machine can be found [here](http://www.linuxproblem.org/art_9.html)
 
 ###Setup Environment
-The steps below must be executed qt all the machines that will run the LEADS multi-cloud MapReduce engine.
+The steps below must be executed at all the machines that will run the LEADS multi-cloud MapReduce engine.
 
 * Extract vert.x tool-kit into a directory
 
