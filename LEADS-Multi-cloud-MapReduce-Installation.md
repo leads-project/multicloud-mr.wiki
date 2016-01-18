@@ -1,4 +1,4 @@
-This guide provides the necessary information in order to install and use the LEADS multi-cloud MapReduce engine.As an example, we will install the multi-cloud MapReduce engine and execute a wordcount job over three micro-clouds (hamm5, hamm6, dd1a), with 1 node each (leads-qe1, leads-qe2, leads-qe8).
+This guide provides the necessary information in order to install and use the LEADS multi-cloud MapReduce engine.As an example, we will install the multi-cloud MapReduce engine and execute a wordcount job over three clouds (hamm5, hamm6, dd1a), with 1 node each (leads-qe1, leads-qe2, leads-qe8).
 
 ###Prerequisites
 
@@ -32,7 +32,7 @@ The steps below must be executed at all the machines that will run the LEADS mul
 * Download multi-cloud MapReduce engine [here](https://drive.google.com/file/d/0B00hgbgwkydVMEgtdG5tcl9RTDQ/view?usp=sharing), extract and place them into $HOME/.vertx_mods/
     `tar xvzf multicloud-mr.tar.gz`
 
-* For every node,  the public_ip.properties file must be created that contains the public ip of the node. The file must be placed under the $HOME/.vertx_mods/conf. An example is available [here](https://github.com/leads-project/multicloud-mr/tree/master/sample-conf)
+* For every node,  the public_ip.properties file must be created that contains the public IP of the node. The file must be placed under the $HOME/.vertx_mods/conf. An example is available [here](https://github.com/leads-project/multicloud-mr/tree/master/sample-conf)
 
 * Finally, under the same directory ($HOME/.vertx_mods/conf/) a processor.properties file must be present. This file defines certain engine configuration aspects like the combine buffer size, engine parallelism etc). A detailed example with explanation and some default values can be found [here](https://github.com/leads-project/multicloud-mr/tree/master/sample-conf)
 
@@ -40,7 +40,7 @@ Now the LEADS multi-cloud MapReduce engine is ready to be deployed.
 
 ##Deploying the LEADS multi-cloud MapReduce engine
 The easiest and fastest way to deploy the MapReduce engine is to use the Bootstrapper tool found [here](https://drive.google.com/file/d/0B00hgbgwkydVa2E4eTR2TjB3ZTQ/view?usp=sharing). 
-Bootstrapper generates the necessary configuration files for each node included in the input configuration file. Then, using the password-less ssh it deploys the engine to all nodes and the RESTful webservice to all micro-clouds. 
+Bootstrapper generates the necessary configuration files for each node included in the input configuration file. Then, using the password-less ssh it deploys the engine to all nodes and the RESTful web-service to all clouds. 
 
 In order to deploy the LEADS multi-cloud MapReduce engine, run
 
@@ -65,27 +65,27 @@ Define a working HDFS installation.
         <prefix>/user/username/</prefix>
     </hdfs>
 
-Then we need to define the micro-clouds and the nodes inside each micro-cloud that will be used for running the engine.Here we define 3 micro-clouds (hamm5,hamm6,dd1a) with one node each. Mind that we also define the credentials that we are going to use,which will be explained shortly.
+Then we need to define the clouds and the nodes inside each cloud that will be used for running the engine.Here we define 3 clouds (hamm5,hamm6,dd1a) with one node each. Mind that we also define the credentials that we are going to use,which will be explained shortly.
     
-     <adresses>
-        <MC name='hamm5' credentials="cloudandheat">
+     <addresses>
+        <MC name='hamm5' credentials="mycredentials">
             <node name='leads-qe1' privateIp='10.105.0.44'>5.147.254.161</node>
         </MC>
-        <MC name='hamm6' credentials="cloudandheat">
+        <MC name='hamm6' credentials="mycredentials">
             <node name='leads-qe2' privateIp='10.106.0.33'>5.147.254.199</node>
         </MC>
-        <MC name='dd1a' credentials="cloudandheat">
+        <MC name='dd1a' credentials="mycredentials">
             <node name='leads-qe8' privateIp='10.130.0.16'>80.156.222.4</node>
         </MC>
-    </adresses>`
+    </addresses>`
 
 
-Then we need to configure the credentials used for password-less ssh connection to the machines. As an example, we will define one credential (named cloudandheat), using a generated rsa key located in /home/ubuntu/key.rsa and username ubuntu. Multipe credentials can be defined for different micro-clouds.
+Then we need to configure the credentials used for password-less ssh connection to the machines. As an example, we will define one credential (named mycredentials), using a generated rsa key located in /home/ubuntu/key.rsa and username ubuntu. Multiple credentials can be defined for different clouds.
 
     `<!--Connection information for the password-less ssh-->
     <ssh>
         <credentials>
-            <id>cloudandheat</id>
+            <id>mycredentials</id>
             <username>ubuntu</username>
             <rsa>/home/ubuntu/key.rsa</rsa>
         </credentials>
@@ -107,9 +107,9 @@ The LineDataLoader tool can be run using the following command:
 
 The tool reads all the files from the input directory and puts the data into the cache named cache_name that is configured over ensemble ensemble_string. 
 
-ensemble_string can be used to load data on more than one micro-clouds. The string contains the list of pairs of IP addresses and ports for all Infinispan nodes participating in the Ensemble. A semicolon ‘;’ is used as a delimiter between the IP addresses inside each micro-cloud, and ‘|’ is used as a delimiter between the micro-clouds. For example, the following ensemble_string contains two micro-clouds, each with two VMs: '5.147.254.199:11222;5.147.254.195:11222|80.156.73.113:11222;80.156.73.116:11222'
+ensemble_string can be used to load data on more than one clouds. The string contains the list of pairs of IP addresses and ports for all Infinispan nodes participating in the Ensemble. A semicolon ‘;’ is used as a delimiter between the IP addresses inside each cloud, and ‘|’ is used as a delimiter between the clouds. For example, the following ensemble_string contains two clouds, each with two VMs: '5.147.254.199:11222;5.147.254.195:11222|80.156.73.113:11222;80.156.73.116:11222'
 
-For example, to load the files from a directory named /tmp/data/ to a cache named testCache that runs on the the three micro-clouds of our example, we use the following command:
+For example, to load the files from a directory named /tmp/data/ to a cache named testCache that runs on the the three clouds of our example, we use the following command:
 
 
       java -cp multicloud-mr-tools.jar data.LineDataLoader data/ testCache '5.147.254.161:11222|5.147.254.199:11222|80.156.222.4:11222'
@@ -154,10 +154,10 @@ The MapReduceJobSubmitter tool takes as input a properties file. A full example 
       pipelineLocalReduce=true
       pipelineReduce=true
 
-      #define the microclouds to be used for the job
+      #define the clouds to be used for the job
       active-microclouds=dd1a,hamm5,hamm6
 
-      #connection information for one point for each the micro-cloud defined above
+      #connection information for one point for each the cloud defined above
       dd1a=80.156.222.4
       hamm5=5.147.254.161
       hamm6=5.147.254.199
